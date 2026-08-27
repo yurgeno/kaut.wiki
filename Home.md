@@ -9,7 +9,9 @@ freshness-checked by pure git computation on every read.
 bundled MCP server to any MCP-capable harness (or call the CLI from any skill) and
 everything works. The sibling [TAUT](https://github.com/yurgeno/taut) orchestration
 framework integrates KAUT natively (TAUT drives agents, KAUT is what they know), but that
-pairing is optional — KAUT needs nothing besides Node and git.
+pairing is optional — KAUT needs nothing besides Node and git. The store format is an
+implementation of the vendor-neutral [Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) —
+portable typed markdown, no lock-in.
 
 ## Start here
 

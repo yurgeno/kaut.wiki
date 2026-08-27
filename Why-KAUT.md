@@ -105,4 +105,11 @@ makes it compose cleanly with whatever drives your agents — the sibling projec
 [TAUT](https://github.com/yurgeno/taut) integrates KAUT natively (one setup answer), but any
 orchestrator, or none at all, works the same. Your repository is never modified either way.
 
+And it is **not a proprietary silo**: KAUT is an implementation of the vendor-neutral
+[Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) —
+stores are typed-markdown concept documents any OKF consumer can read, and
+`kaut okf export` projects a store into a fully idiomatic OKF bundle. KAUT's
+freshness/trust machinery rides as OKF-protected extension keys: the format records
+knowledge; the engine keeps it true.
+
 *Next: [Getting Started](Getting-Started) · [Core Concepts](Core-Concepts)*

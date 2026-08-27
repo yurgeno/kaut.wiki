@@ -20,6 +20,14 @@ No. Nothing enters as unverified generated prose: every doc needs typed sources 
 anchor; mechanical layers are regenerated, not hallucinated; judgment-tier knowledge passes
 a human gate. And a KAUT doc cannot rot silently — its sources are diffed on every read.
 
+**Is the store format proprietary?**
+No — KAUT implements the vendor-neutral [Open Knowledge Format (OKF) v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md):
+typed-markdown concept documents that meet OKF's conformance bar in place (`kaut okf check`
+audits, `kaut okf stamp` backfills legacy docs), and `kaut okf export` projects a store into
+a fully idiomatic OKF v0.2 bundle — provenance (`sources`), trust (`generated`/`verified`,
+with owner-gate approvals surfacing as the human-reviewed tier) and index/log conventions
+included. KAUT's freshness/trust fields ride as OKF-protected extensions.
+
 **Will it commit anything into my repository?**
 No. At most one git-ignored pointer file. The knowledge store lives outside the repo.
 

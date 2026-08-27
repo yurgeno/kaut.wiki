@@ -69,6 +69,11 @@ What gets stored at all is decided by the **litmus test**: *expensive to re-deri
 cheaply visible in the code, true at the anchor*. If an agent can re-derive it from the code
 in seconds, don't store it — that's what the code is for.
 
+The layer is also the doc's **OKF `type`**: KAUT implements the vendor-neutral
+[Open Knowledge Format v0.2](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md), so every concept document is typed,
+plain markdown any OKF consumer can read (`kaut okf export` produces a fully idiomatic
+bundle; see the [FAQ](FAQ)).
+
 ## The write gate and the draft queue
 
 Every write funnels through one chokepoint (a commit into the store's own private git), and
