@@ -27,11 +27,11 @@ pairing is optional — KAUT needs nothing besides Node and git.
 
 ## The two-minute version
 
-1. **Install**: `git clone` the engine (zero dependencies, Node ≥ 20), optionally pick a
-   dedicated data folder once: `node <engine>/kaut.mjs home ~/kaut-data`.
-2. **Connect a project**: from the repo root, `node <engine>/kaut.mjs bootstrap` — the store
-   is created *outside* your repository (it is never touched), then `map` generates the
-   mechanical base layer.
+1. **Install**: `git clone` the engine *next to the repositories it will serve* (zero
+   dependencies, Node ≥ 20).
+2. **Run `node kaut/kaut.mjs setup`**: pick the data folder (live data — the engine only
+   ever adds to it), select the sibling repos from the scanned list, let bootstrap run.
+   Stores are created *outside* your repositories — they are never touched.
 3. **Wire your agents** ([Using With Agents](Using-With-Agents)): register the MCP server
    with your harness and paste the ~15-line knowledge contract into `CLAUDE.md` /
    `AGENTS.md` — that is how an agent learns the store exists and when to consult it.

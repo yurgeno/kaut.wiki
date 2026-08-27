@@ -12,46 +12,49 @@ lands on disk. For the product narrative see the repo `README.md`; for operator 
   keeps its own private git history
 - macOS or Linux
 
-## Install
+## Install — clone, setup, done
 
-The supported install is a git clone. The canonical location is `~/.kaut/engine`, but any
-path works — the engine is invoked as `node <engine>/kaut.mjs` and resolves everything else
-itself:
+**1. Clone the engine next to the repositories it will serve** (a sibling folder — setup
+scans its neighbors; no `npm install`, the engine has **zero dependencies**):
 
 ```bash
-git clone https://github.com/yurgeno/kaut ~/.kaut/engine
+cd ~/projects && git clone https://github.com/yurgeno/kaut.git
 ```
 
-There is no `npm install` step — the engine has **zero dependencies**.
-
-**Optional — choose where knowledge lives.** By default stores and workspace registries live
-under `~/.kaut`. To keep the data in a dedicated folder (backups, visibility, its own
-lifecycle), record a redirect once:
+**2. Run the guided setup:**
 
 ```bash
-node ~/.kaut/engine/kaut.mjs home ~/kaut-data
+node kaut/kaut.mjs setup
 ```
 
-The redirect persists at `~/.kaut/config.json`; every later caller — CLI or the MCP
-server — resolves the data location by itself. `kaut home` with no argument shows the
-current home and where it came from.
+Three questions:
 
-## First store
+1. **Knowledge data folder** (default `~/projects/kaut-data`) — where every store lives.
+   Persisted once via the `kaut home` redirect: every later command and the MCP server
+   resolve it themselves. **This folder is live data** — the engine only ever adds to it;
+   nothing existing is wiped or rewritten.
+2. **Which repositories** — setup lists every sibling git repository; answer `all`,
+   numbers, or names.
+3. **Bootstrap now?** — yes creates/actualizes a store per selected repo on the spot;
+   no records the configuration and prints the per-repo commands for later. Bootstrap is
+   idempotent either way: re-running setup on a populated data folder *actualizes*,
+   never re-seeds.
 
-From your project directory:
+Setup ends by printing the two wiring steps — register the MCP server with your harness
+and paste the agent knowledge contract ([Using With Agents](Using-With-Agents)).
+
+Scripted installs: `setup --data <dir> --repos all --bootstrap --yes`
+(plus `--no-bootstrap`, `--scan <dir>` to scan a different folder).
+
+## After setup: the map, verification, browsing
+
+Setup's bootstrap already created the store skeleton per selected repo (idempotent —
+create-only-if-absent; a repo added later gets its store with
+`cd <repo> && node <engine>/kaut.mjs bootstrap`). Next, generate the L0 project map per
+repo:
 
 ```bash
-cd ~/projects/my-app
-node ~/.kaut/engine/kaut.mjs bootstrap
-```
-
-Bootstrap is idempotent — it creates (or repairs) the store skeleton, never overwriting
-existing data, and ends with a summary and the store path.
-
-Then generate the L0 project map:
-
-```bash
-node ~/.kaut/engine/kaut.mjs map
+cd <repo> && node <engine>/kaut.mjs map
 ```
 
 **Non-default stacks:** the default map collectors are Vue/monorepo-conventional
@@ -63,9 +66,9 @@ a "routes file not found" note and the rest still run. Point `map.routesFile` /
 Verify and browse:
 
 ```bash
-node ~/.kaut/engine/kaut.mjs doctor    # integrity checks; exit 0 = healthy
-node ~/.kaut/engine/kaut.mjs lookup    # no id = the catalog of topics
-node ~/.kaut/engine/kaut.mjs lookup map/routes
+node <engine>/kaut.mjs doctor    # integrity checks; exit 0 = healthy
+node <engine>/kaut.mjs lookup    # no id = the catalog of topics
+node <engine>/kaut.mjs lookup map/routes
 ```
 
 From here, agents do the rest — looking things up (`kaut lookup`, or the `kaut_*` MCP tools:
@@ -73,8 +76,7 @@ see [MCP Server](MCP-Server)) and landing knowledge through the write gate as th
 
 ## What you get on disk
 
-- **The store, outside your repo** — `~/.kaut/<project-id>` (or under your `kaut home`
-  directory): its own private git, `kaut.config.json`, `INDEX.md`, and the layer
+- **The store, outside your repo** — your data folder, `<data>/<project-id>`: its own private git, `kaut.config.json`, `INDEX.md`, and the layer
   directories. Your repository's history, branches, and teammates never see it.
 - **One pointer file** — `<repo>/.kaut.json`, ignored via `.git/info/exclude` (not via the
   committed `.gitignore`), so the team repository stays byte-identical. Losing the pointer
