@@ -91,21 +91,32 @@ KAUT stores what code cannot say: intent, business rules, constraints, decisions
 reasons. Everything cheaply derivable from code is derived on demand instead — a derived
 fact can go stale; a re-derived one cannot.
 
-## Map collectors
+## Map collectors — the stack adapters
 
-`kaut map` regenerates the `map/` layer deterministically (no LLM). Which collectors run,
-and where they look, is configuration in the store's `kaut.config.json`:
+`kaut map` regenerates the `map/` layer deterministically (no LLM). **Bootstrap detects
+your stack** and seeds `map.collectors` in the store's `kaut.config.json` accordingly
+(existing configs are never touched); `map` runs whatever is configured, and a collector
+whose stack marker is absent skips itself with a note — never a failure.
 
-- `map.collectors` — any of `routemap` | `pkggraph` | `composemap`; default
-  `["routemap", "pkggraph"]`; `[]` disables map generation.
-- `map.routesFile` / `map.constantsFile` — route-map inputs (default is
-  Vue-conventional `src/router/routes.ts`). If the file is absent, the collector is
-  skipped with a note and the rest still run.
-- `map.packagesDir` — package-graph monorepo directory (default `packages`).
-- `map.composeFile` — compose-map input (default `docker-compose.yml`).
+| Stack | Detected by | Collector | Generates |
+|---|---|---|---|
+| Vue (incl. monorepo) | `vue` in package.json / `src/router/routes.ts` | `routemap`, `pkggraph` | route table, package import graph |
+| Java / Kotlin + Spring | `settings.gradle(.kts)` / `pom.xml` (top or one level down) + controller annotations | `jvmgraph`, `springmap` | Gradle/Maven module graph, `@RequestMapping`-family route table |
+| Next.js | `next` in package.json / `app`·`pages` trees | `nextroutes` | file-based route table (App + Pages router) |
+| Express / Nest / FastAPI / Flask | deps in package.json / requirements / pyproject | `httproutes` | lexical METHOD-path route table |
+| PHP (Laravel / Symfony) | `composer.json` | `phproutes` | `Route::…` / `#[Route]` route table |
+| SQL migrations (Flyway-style) | `V*__*.sql` files | `sqlmigrations` | migration inventory (count, latest versions) |
+| docker-compose landscape | `docker-compose.yml` | `composemap` | service map |
 
-Each adapter refuses to write rather than emit a partial map when its input fails its
-self-check. Full config reference: `docs/HANDBOOK.md` §15.
+All route collectors write the same doc (`map/routes.md`) — a repo has one route map,
+produced by whichever adapter its stack selects. The lexical collectors (`httproutes`,
+`phproutes`, and constants/SpEL cases in `springmap`) are honest best-effort scans, marked
+as such in the generated doc. A repo with no recognizable stack gets `map.collectors: []`
+— bootstrap and every other command work regardless; the map layer is optional.
+
+Manual knobs (override detection any time): `map.collectors` (any of the names above),
+`map.routesFile`/`map.constantsFile` (Vue inputs), `map.packagesDir`, `map.composeFile`.
+Full config reference: `docs/HANDBOOK.md` §15.
 
 ## Multi-repo workspaces
 

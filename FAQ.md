@@ -48,6 +48,17 @@ back; the `stale-misled` outcome tag makes failures visible in `kaut digest`.
 No. Local-first: one developer installs it and benefits. If the team adopts it later, the
 store is a normal git repository — reviewable, diffable, portable.
 
+**Which tech stacks does it work with?**
+Bootstrap and the whole knowledge loop are stack-agnostic — any git repository works. The
+mechanical `map` layer has stack adapters with auto-detection: Vue, Java/Kotlin + Spring
+(Gradle/Maven), Next.js, Express/Nest, FastAPI/Flask, PHP (Laravel/Symfony), Flyway-style
+SQL migrations, docker-compose. No recognizable stack = the map layer simply stays empty;
+everything else works the same. See [Connecting Your Project](Connecting-Your-Project).
+
+**Which operating systems?**
+Developed and tested on **macOS and Linux** (CI runs Linux, Node 20 and 24). Windows is
+not supported.
+
 **Which models/harnesses does it work with?**
 Any MCP-capable harness via the bundled server, and anything that can run a CLI. The engine
 is harness-neutral by design.
