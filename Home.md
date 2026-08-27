@@ -19,6 +19,7 @@ pairing is optional — KAUT needs nothing besides Node and git.
 | [Getting Started](Getting-Started) | Install, first store, first lookup — under five minutes |
 | [Core Concepts](Core-Concepts) | Verdicts, trust tiers, altitude, layers, the write gate — the vocabulary everything else uses |
 | [Connecting Your Project](Connecting-Your-Project) | How knowledge binds to your code: sources, anchors, layers, maps, multi-repo workspaces |
+| [Using With Agents](Using-With-Agents) | The step that makes it real: how your agent learns to consult the store and write back |
 | [MCP Server](MCP-Server) | Plugging any MCP-capable harness or orchestrator into KAUT |
 | [Maintenance Loop](Maintenance-Loop) | How knowledge stays fresh: touched / refresh / drafts / review / telemetry |
 | [FAQ](FAQ) | Short answers to the questions everyone asks |
@@ -31,10 +32,13 @@ pairing is optional — KAUT needs nothing besides Node and git.
 2. **Connect a project**: from the repo root, `node <engine>/kaut.mjs bootstrap` — the store
    is created *outside* your repository (it is never touched), then `map` generates the
    mechanical base layer.
-3. **Work as usual**: agents call `kaut lookup` (CLI) or the `kaut_*` tools (MCP) before
-   re-exploring code; every answer arrives with a freshness verdict that routes trust —
-   healthy means usable, stale means "re-check, here is exactly what changed".
-4. **Knowledge accumulates**: verified operational facts land at agent tier through the write
+3. **Wire your agents** ([Using With Agents](Using-With-Agents)): register the MCP server
+   with your harness and paste the ~15-line knowledge contract into `CLAUDE.md` /
+   `AGENTS.md` — that is how an agent learns the store exists and when to consult it.
+4. **Work as usual**: agents look up before re-exploring code; every answer arrives with a
+   freshness verdict that routes trust — healthy means usable, stale means "re-check, here
+   is exactly what changed".
+5. **Knowledge accumulates**: verified operational facts land at agent tier through the write
    gate; judgment-tier knowledge (decisions, domain semantics, contracts) queues as drafts
    for your one-sitting review.
 
