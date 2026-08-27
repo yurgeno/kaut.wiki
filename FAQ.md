@@ -28,6 +28,12 @@ By default under `~/.kaut`. To keep knowledge in a dedicated folder with its own
 record a redirect once: `kaut home <dir>`. Every later caller — CLI or MCP — resolves the
 location by itself; nothing to export.
 
+**How do I back up the knowledge base?**
+`kaut backup` — the whole data home (stores with their git history, registry, setup
+record) becomes a dated, versioned `.tar.gz` under `<data>/backups/`, with zero external
+dependencies (readable by any tar tool too). `kaut restore latest` brings it back and
+never overwrites existing data without `--force`.
+
 **What does it cost to run?**
 Freshness checks are pure git comparisons — no model calls, no index to rebuild, no daemon.
 The only "expensive" step is the first `map` build (seconds to minutes).
