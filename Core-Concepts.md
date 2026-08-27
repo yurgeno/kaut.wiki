@@ -6,6 +6,52 @@ and a write gate that keeps humans in charge of the judgment half. Ten minutes h
 every other page obvious. (Normative detail: `SCHEMA.md` in the repository; mechanics:
 `docs/HANDBOOK.md`.)
 
+## The architecture in one picture
+
+```mermaid
+flowchart LR
+    subgraph clients["Clients"]
+        direction TB
+        HARNESS["AI agents\nany MCP-capable harness"]
+        HUMAN["Humans and CI\nshell, scripts"]
+        ORCH["Orchestrator, e.g. TAUT\n(optional)"]
+    end
+
+    subgraph engine["KAUT engine - stateless, zero-dep Node, no daemon"]
+        direction TB
+        SURF["Two surfaces\nmcp.mjs - 7 MCP tools\nkaut.mjs - CLI"]
+        READP["READ path (lock-free)\nlookup / stale / digest\nfreshness verdict = pure git computation\n+ trust tier + altitude on every answer"]
+        WRITEP["WRITE path (one chokepoint)\nlayered write gate + draft queue\nagent tier lands, judgment tier\nwaits for owner review"]
+        MAINTP["Maintenance loop\nrefresh / touched / note\nmap collectors (stack adapters)"]
+    end
+
+    subgraph home["Knowledge data home - set once with kaut home"]
+        direction TB
+        STORES["One store per repo\ntyped markdown + frontmatter\nown private git = audit + rollback\njournal telemetry"]
+        REG["workspaces registry\nmember stores + one system store"]
+        BACK["backups/\nkaut backup / restore"]
+    end
+
+    REPOS["Your repositories\nREAD-ONLY sources\n(at most one git-ignored pointer file)"]
+    OKFB["OKF v0.2 bundle\nkaut okf export"]
+
+    HARNESS --> SURF
+    HUMAN --> SURF
+    ORCH --> SURF
+    SURF --> READP
+    SURF --> WRITEP
+    SURF --> MAINTP
+    READP -- "diff sources against\nthe anchor commit" --> REPOS
+    MAINTP -- "derive maps from code" --> REPOS
+    READP <--> STORES
+    WRITEP --> STORES
+    STORES --> OKFB
+```
+
+Stateless engine, knowledge outside your repos in per-repo git-backed stores,
+verdicts computed on read, one write chokepoint. The rest of this page defines the
+vocabulary the diagram uses.
+
 ## Docs, sources, anchors
 
 The unit of knowledge is a **doc**: a short markdown file with strict frontmatter. Two
