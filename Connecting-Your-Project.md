@@ -103,7 +103,10 @@ whose stack marker is absent skips itself with a note — never a failure.
 | Vue (incl. monorepo) | `vue` in package.json / `src/router/routes.ts` | `routemap`, `pkggraph` | route table, package import graph |
 | Java / Kotlin + Spring | `settings.gradle(.kts)` / `pom.xml` (top or one level down) + controller annotations | `jvmgraph`, `springmap` | Gradle/Maven module graph, `@RequestMapping`-family route table |
 | Next.js | `next` in package.json / `app`·`pages` trees | `nextroutes` | file-based route table (App + Pages router) |
-| Express / Nest / FastAPI / Flask | deps in package.json / requirements / pyproject | `httproutes` | lexical METHOD-path route table |
+| Express / Nest | deps in package.json | `httproutes` | lexical METHOD-path route table |
+| Python — any project | a manifest or lock file (`pyproject.toml`, `requirements*.txt`, `setup.py` / `setup.cfg`, `Pipfile`, `environment.yml`, `uv.lock` / `poetry.lock` / `pdm.lock`) or plain `*.py` scripts | `pymap` | package & script map: top-level packages + import graph, scripts, entry points |
+| Python web frameworks | FastAPI, Starlette, Flask, Quart, Django (+ `manage.py`), Django REST Framework, Django Ninja, aiohttp, Sanic, Litestar, Tornado, Bottle, Falcon, Pyramid — named in the manifests | `httproutes` | lexical METHOD-path route table (Django `urls.py`: `path`/`re_path`/`include`, DRF `router.register`) |
+| Python migrations | Alembic `versions/*.py` (`revision =`), Django `<app>/migrations/NNNN_*.py` | `sqlmigrations` | migration inventory (Alembic chain-ordered, Django per app) |
 | PHP (Laravel / Symfony) | `composer.json` | `phproutes` | `Route::…` / `#[Route]` route table |
 | SQL migrations (Flyway-style) | `V*__*.sql` files | `sqlmigrations` | migration inventory (count, latest versions) |
 | docker-compose landscape | `docker-compose.yml` | `composemap` | service map |

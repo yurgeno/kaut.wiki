@@ -59,8 +59,11 @@ store is a normal git repository — reviewable, diffable, portable.
 **Which tech stacks does it work with?**
 Bootstrap and the whole knowledge loop are stack-agnostic — any git repository works. The
 mechanical `map` layer has stack adapters with auto-detection: Vue, Java/Kotlin + Spring
-(Gradle/Maven), Next.js, Express/Nest, FastAPI/Flask, PHP (Laravel/Symfony), Flyway-style
-SQL migrations, docker-compose. No recognizable stack = the map layer simply stays empty;
+(Gradle/Maven), Next.js, Express/Nest, **Python** (any project with a manifest — pyproject /
+requirements / setup.py / setup.cfg / Pipfile / environment.yml / uv·poetry·pdm locks — or
+plain scripts; web frameworks FastAPI, Starlette, Flask, Quart, Django, Django REST
+Framework, Django Ninja, aiohttp, Sanic, Litestar, Tornado, Bottle, Falcon, Pyramid; Alembic
+and Django migrations), PHP (Laravel/Symfony), Flyway-style SQL migrations, docker-compose. No recognizable stack = the map layer simply stays empty;
 everything else works the same. See [Connecting Your Project](Connecting-Your-Project).
 
 **Which operating systems?**
